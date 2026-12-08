@@ -5,6 +5,7 @@ import android.util.Log;
 import com.socketmobile.capture.AppKey;
 import com.socketmobile.capture.CaptureError;
 import com.socketmobile.capture.Property;
+import com.socketmobile.capture.client.BatteryLevelEvent;
 import com.socketmobile.capture.client.CaptureClient;
 import com.socketmobile.capture.client.Configuration;
 import com.socketmobile.capture.client.ConnectionCallback;
@@ -14,6 +15,7 @@ import com.socketmobile.capture.client.DeviceClient;
 import com.socketmobile.capture.client.DeviceManagerStateEvent;
 import com.socketmobile.capture.client.DeviceState;
 import com.socketmobile.capture.client.DeviceStateEvent;
+import com.socketmobile.capture.client.PowerStateEvent;
 import com.socketmobile.capture.client.callbacks.PropertyCallback;
 
 import java.util.ArrayList;
@@ -209,6 +211,17 @@ public class SocketMobileService implements ConnectionCallback, CaptureClient.Li
 
         String message = dataEvent.getData().getString();
         delegate.didReadData(device, message);
+    }
+
+    // Capture 2.x added these to CaptureClient.Listener; the plugin does not report battery or power to Dart.
+    @Override
+    public void onBatteryLevelChanged(BatteryLevelEvent batteryLevelEvent) {
+        Log.d("SocketMobileService", "onBatteryLevelChanged");
+    }
+
+    @Override
+    public void onPowerStateChanged(PowerStateEvent powerStateEvent) {
+        Log.d("SocketMobileService", "onPowerStateChanged");
     }
 
     @Override

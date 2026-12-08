@@ -33,10 +33,10 @@ android {
 
     defaultConfig {
         namespace 'co.eivo.socket_mobile'
-        minSdkVersion 16
+        minSdkVersion 22
     }
 
     dependencies {
-        implementation 'com.socketmobile:capture-android:1.8.47'
+        implementation 'com.socketmobile:capture-android:2.1.2'
     }
 }
